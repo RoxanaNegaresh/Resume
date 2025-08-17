@@ -1,5 +1,6 @@
-# Resume ![photo_2025-08-17_16-12-44](https://github.com/user-attachments/assets/b8f04917-968a-4e43-bdf8-b97d2592dd1b)
+# Resume ![photo_2025-08-17_16-12-44](https://github.com/user-attachments/assets/8724ca25-2f07-410f-99db-81eaae6f871a)
 ##  Setup
+
 
  **Clone the repository**  
 ```bash
