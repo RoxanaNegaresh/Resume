@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="{% static 'img/icons8-resume-16.png' %}" rel="icon">
+    <link href="{% static 'img/icons8-resume-48.png' %}" rel="apple-touch-icon">
+
+    <title>
+        Ma Website-
+      {% block title %}
+    
+      {% endblock %}
+    </title>
+    {% comment %} <link rel="stylesheet" href="{% static 'css/base.css' %}" /> {% endcomment %}
+    {% block header %}
+
+    {% endblock %}
+  </head>
+  <body>
+    {% include 'base/header.html' %}
+    {% block content %}
+
+    {% endblock %}
+    {% include 'base/footer.html' %}
+  </body>
+</html>

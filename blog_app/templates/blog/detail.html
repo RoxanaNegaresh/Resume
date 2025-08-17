@@ -1,0 +1,61 @@
+{% extends 'base/base.html' %}
+
+{% block title %}
+  {{ post.title }}
+{% endblock %}
+
+{% block header %}
+  {% load static %}
+  <link href="{% static 'css/detail.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+{% endblock %}
+
+{% block content %}
+<div class="post-detail p-4 bg-gray-900 text-white">
+  <h1 class="text-2xl font-bold">{{ post.title }}</h1>
+  <div class="post-meta my-2 text-gray-400">
+    <span class="post-author">author: {{ post.writer.username }}</span> 
+    <br>
+    <span class="post-category">category: {{ post.category }}</span>
+    <a href="{% url 'blog:go_back' %}" class="scroll-top d-flex align-items-center justify-content-center bi bi-arrow-left-circle-fill"></a>
+
+  </div>
+  <div class="post-image my-4">
+    <img class="rounded-md" src="{{ post.images.first.image.url }}" alt="{{ post.title }}">
+  </div>
+  <div class="post-description my-4">
+    <p>{{ post.description|linebreaks }}</p>
+  </div>
+
+  <div class="post-comments my-4">
+    <h2 class="text-xl font-bold">Comments:</h2>
+    {% for item in comment %}
+      <div class="comment my-2 p-2 bg-gray-800 rounded-md">
+        <p class="comment-author font-semibold">{{ item.name }}</p>
+        <p class="comment-text text-gray-300">{{ item.comment_text }}</p>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="comment-form my-4 p-4 bg-gray-800 rounded-md">
+    <h2 class="text-xl font-bold"> Send Comment</h2>
+    <form action="" method="post" class="space-y-4">
+      {% csrf_token %}
+      <div class="form-group">
+        {{ form.name.label_tag }}
+        {{ form.name }}
+      </div>
+      <div class="form-group">
+        {{ form.text.label_tag }}
+        {{ form.text }}
+      </div>
+      <div class="form-group">
+        <input type="submit" value="Send" class="mt-2 px-4 py-2 bg-blue-500 rounded-md text-white">
+      </div>
+      
+    </form>
+  </div>
+</div>
+
+{% endblock %}

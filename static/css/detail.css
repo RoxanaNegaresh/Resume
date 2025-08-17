@@ -1,0 +1,135 @@
+body {
+    background: #050d18;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.post-detail {
+    padding: 20px;
+    background: #1c1c1c;
+    border-radius: 8px;
+    max-width: 800px;
+    width: 100%; /* تنظیم عرض post-detail بر روی 100% */
+    box-sizing: border-box; /* این خط برای جلوگیری از افزودن پدینگ به عرض element ها استفاده میشود */
+    margin: 0 auto; /* تنظیم مرکز چینی بر روی left و right یک element */
+}
+
+.post-detail h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.post-meta {
+    text-align: center;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.post-image {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.post-image img {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+.post-description {
+    margin-bottom: 40px;
+}
+
+.comment {
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.comment-author {
+    font-weight: bold;
+    color: #333;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.comment-text {
+    color: #555;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.comment-date {
+    font-size: 0.9rem;
+    color: #777;
+    margin-top: 5px;
+}
+
+.comment-form {
+    background: #149ddd;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: #bed3f1;
+    color: #333;
+    margin-top: 6px;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+    border-color: #149ddd;
+    outline: none;
+}
+
+.form-group input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: #149ddd;
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.form-group input[type="submit"]:hover {
+    background: #149ddd;
+}
+
+.my-input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    background-color: #6b7280;
+    color: #fff;
+}

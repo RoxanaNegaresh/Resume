@@ -1,0 +1,34 @@
+{% extends 'base/base.html' %} {% block title %}
+  posts
+{% endblock %}
+{% block header %}
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/index.css' %}" />
+{% endblock %} {% block content %}
+  {% for post in result %}
+    <div class="wrap">
+      <div class="blog--archive-wrapper">
+        <div class="blog--archive-image">
+          <div>
+            <img src="{{ post.images.first.image.url }}" width="300px" height="300px" alt="" />
+          </div>
+        </div>
+        {% if result == None %}{% endif %}
+        <div class="blog--archive-text-wrapper">
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.description|truncatewords:20 }}</p>
+          <a href="{% url 'blog:post_d' post.id %}">read more</a>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+  <h2 style="text-align: center;">
+    {% if result.has_previous %}
+      <a href="?page={{ result.previous_page_number }}">pre</a>
+    {% endif %}
+    {{ result.number }} of {{ result.paginator.num_pages }}
+    {% if result.has_next %}
+      <a href="?page={{ result.next_page_number }}">next</a>
+    {% endif %}
+  </h2>
+{% endblock %}
